@@ -49,12 +49,19 @@ func _add_item_to_list(id: int) -> void:
 	
 	var name_with_quantity = inventory.get_item_name_with_quantity(id)
 	
-	if item_list.get_item_text(id).is_empty():
-		
-		item_list.add_item(name_with_quantity, item.texture)
+	var index : int = _find_list_index(id)
+	
+	if index == -1:
+		index = item_list.add_item(name_with_quantity, item.texture)
+		item_list.set_item_metadata(index, id)
 	else:
+		item_list.set_item_text(index, name_with_quantity)
 
-		item_list.set_item_text(id, name_with_quantity)
+func _find_list_index(id: int) -> int:
+	for i in item_list.item_count:
+		if item_list.get_item_metadata(i) == id:
+			return i
+	return -1
 	
 func _on_remove_pressed():
 	
@@ -78,9 +85,13 @@ func _on_remove_pressed():
 	
 func _update_item_list(id: int) -> void:
 	var item : Dictionary = inventory.get_item(id)
+	var index : int = _find_list_index(id)
+	
+	if index == -1:
+		return
 	
 	if item.is_empty():
-		item_list.remove_item(id)
+		item_list.remove_item(index)
 		if selected_item_id == id:
 			icon.texture = null
 			description.text = ""
@@ -89,11 +100,11 @@ func _update_item_list(id: int) -> void:
 	
 	var name_with_quantity = inventory.get_item_name_with_quantity(id)
 	
-	item_list.set_item_text(id, name_with_quantity)
+	item_list.set_item_text(index, name_with_quantity)
 
 func _on_lista_de_items_item_selected(index: int) -> void:
-	var item = inventory.get_item(index)
-	selected_item_id = index
+	selected_item_id = item_list.get_item_metadata(index)
+	var item = inventory.get_item(selected_item_id)
 	
 	icon.texture = item.texture
 	description.text = item.description
