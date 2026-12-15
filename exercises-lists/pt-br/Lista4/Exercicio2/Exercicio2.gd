@@ -50,12 +50,19 @@ func _adicionar_item_na_lista(id: int) -> void:
 	
 	var nome_com_quant = inventario.get_item_nome_com_quantidade(id)
 	
-	if lista_de_items.get_item_text(id).is_empty():
-		
-		lista_de_items.add_item(nome_com_quant, item.textura)
+	var indice : int = _buscar_indice_na_lista(id)
+	
+	if indice == -1:
+		indice = lista_de_items.add_item(nome_com_quant, item.textura)
+		lista_de_items.set_item_metadata(indice, id)
 	else:
+		lista_de_items.set_item_text(indice, nome_com_quant)
 
-		lista_de_items.set_item_text(id, nome_com_quant)
+func _buscar_indice_na_lista(id: int) -> int:
+	for i in lista_de_items.item_count:
+		if lista_de_items.get_item_metadata(i) == id:
+			return i
+	return -1
 	
 func _on_remove_pressed():
 	
@@ -79,9 +86,13 @@ func _on_remove_pressed():
 	
 func _atualizar_lista_de_itens(id: int) -> void:
 	var item : Dictionary = inventario.get_item(id)
+	var indice : int = _buscar_indice_na_lista(id)
+	
+	if indice == -1:
+		return
 	
 	if item.is_empty():
-		lista_de_items.remove_item(id)
+		lista_de_items.remove_item(indice)
 		if item_selecionado_id == id:
 			icone.texture = null
 			descricao.text = ""
@@ -90,11 +101,11 @@ func _atualizar_lista_de_itens(id: int) -> void:
 	
 	var nome_com_quant = inventario.get_item_nome_com_quantidade(id)
 	
-	lista_de_items.set_item_text(id, nome_com_quant)
+	lista_de_items.set_item_text(indice, nome_com_quant)
 
 func _on_lista_de_items_item_selected(index: int) -> void:
-	var item = inventario.get_item(index)
-	item_selecionado_id = index
+	item_selecionado_id = lista_de_items.get_item_metadata(index)
+	var item = inventario.get_item(item_selecionado_id)
 	
 	icone.texture = item.textura
 	descricao.text = item.descricao

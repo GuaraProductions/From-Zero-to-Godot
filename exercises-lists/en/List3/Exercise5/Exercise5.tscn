@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://nqbydespxaa3" path="res://assets/Lista3/Exercicio5/quadrado.png" id="3_f16yo"]
 [ext_resource type="Texture2D" uid="uid://em00vkj68raf" path="res://assets/Lista3/Exercicio5/triangulo.png" id="4_cb64m"]
 
-[node name="Exercicio5" type="MarginContainer" unique_id=18870118]
+[node name="Exercise5" type="MarginContainer" unique_id=18870118]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -29,19 +29,19 @@ columns = 3
 [node name="CirculoLabel" type="Label" parent="Center/GridContainer" unique_id=2035520621]
 layout_mode = 2
 theme_override_font_sizes/font_size = 36
-text = "Círculo"
+text = "Circle"
 horizontal_alignment = 1
 
 [node name="QuadradoLabel" type="Label" parent="Center/GridContainer" unique_id=1689863807]
 layout_mode = 2
 theme_override_font_sizes/font_size = 36
-text = "Quadrado"
+text = "Square"
 horizontal_alignment = 1
 
 [node name="TrianguloPressed" type="Label" parent="Center/GridContainer" unique_id=574025149]
 layout_mode = 2
 theme_override_font_sizes/font_size = 36
-text = "Triângulo"
+text = "Triangle"
 horizontal_alignment = 1
 
 [node name="CirculoIcon" type="TextureRect" parent="Center/GridContainer" unique_id=1615027810]
@@ -67,35 +67,35 @@ stretch_mode = 4
 
 [node name="CirculoButton" type="Button" parent="Center/GridContainer" unique_id=1471685181]
 layout_mode = 2
-text = "Calcular área"
+text = "Calculate area"
 
 [node name="QuadradoButton" type="Button" parent="Center/GridContainer" unique_id=1480005111]
 layout_mode = 2
-text = "Calcular área"
+text = "Calculate area"
 
 [node name="TrianguloButton" type="Button" parent="Center/GridContainer" unique_id=2118104893]
 layout_mode = 2
-text = "Calcular área"
+text = "Calculate area"
 
 [node name="CirculoLineEdit" type="LineEdit" parent="Center/GridContainer" unique_id=711828500]
 custom_minimum_size = Vector2(125, 0)
 layout_mode = 2
-placeholder_text = "Insira raio aqui"
+placeholder_text = "Enter radius here"
 
 [node name="QuadradoLineEdit" type="LineEdit" parent="Center/GridContainer" unique_id=503581715]
 layout_mode = 2
-placeholder_text = "Insira lado aqui"
+placeholder_text = "Enter side here"
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Center/GridContainer" unique_id=1266925361]
 layout_mode = 2
 
 [node name="TrianguloAlturaLineEdit" type="LineEdit" parent="Center/GridContainer/VBoxContainer" unique_id=103336475]
 layout_mode = 2
-placeholder_text = "Altura aqui"
+placeholder_text = "Height here"
 
 [node name="TrianguloBaseLineEdit" type="LineEdit" parent="Center/GridContainer/VBoxContainer" unique_id=209590690]
 layout_mode = 2
-placeholder_text = "Base aqui"
+placeholder_text = "Base here"
 
 [node name="CirculoResultado" type="Label" parent="Center/GridContainer" unique_id=749950401]
 layout_mode = 2

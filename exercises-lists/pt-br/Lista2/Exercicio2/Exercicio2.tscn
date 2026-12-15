@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://xjo8a2y26c2b"]
 
-[ext_resource type="Script" uid="uid://calj35bpfsd3m" path="res://solutions/List2/Exercise2_List2_Solution.gd" id="1_vwpti"]
+[ext_resource type="Script" uid="uid://dow1to0301mre" path="res://exercises-lists/pt-br/Lista2/Exercicio2/Exercicio2.gd" id="1_vwpti"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_07jpv"]
 font_size = 38
