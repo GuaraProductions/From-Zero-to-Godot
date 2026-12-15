@@ -31,7 +31,7 @@ Complete a function that calculates the multiplication table for numbers from 1 
 
 ### Output example:
 
-![example](Exercise2/Exemplo-saida.jpg)
+![example](Exercise2/Example-output.jpg)
 
 <details> <summary>Hint 1</b></font></summary> Use `for i in range(1, 11):` to generate from 1 to 10 </details>
 <details> <summary>Hint 2</b></font></summary> In each iteration, calculate `i * N` </details>
