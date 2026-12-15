@@ -12,41 +12,34 @@ signal operation_completed(item_name, description, icon, quantity)
 
 func _ready() -> void:
 	quantity_slider_label.text = Numeros.formatar(quantity_slider.value)
-	# Try to open the directory
 	var dir = DirAccess.open(textures_directory)
 	if dir == null:
 		printerr("Could not open directory: %s" % textures_directory)
 		return
 
-	# Start listing
 	dir.list_dir_begin()
 	while true:
 		var file_name = dir.get_next()
 		if file_name == "":
-			break  # End of listing
+			break
 
-		# Skip subfolders
 		if dir.current_is_dir():
 			continue
 
-		# Only keep .png files
 		if file_name.get_extension().to_lower() == "png":
 			var full_path = textures_directory.path_join(file_name)
 			var tex = load(full_path) as Texture2D
 			if not tex: continue
 
-			# If it is an ImageTexture, just set a size override
 			if tex is ImageTexture:
 				tex.set_size_override(Vector2i(64, 64))
 			else:
-				# For StreamTexture or others, convert through Image
 				var img = tex.get_image().duplicate()
 				img.resize(64, 64)
 				tex = ImageTexture.create_from_image(img)
 
 			icon_option_button.add_icon_item(tex, file_name.get_basename())
 
-	# End listing and release resources
 	dir.list_dir_end()
 
 func _is_text_valid(text: String) -> bool:

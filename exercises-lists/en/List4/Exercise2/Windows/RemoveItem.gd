@@ -6,8 +6,6 @@ signal operation_completed(item, quantity)
 @onready var item_quantity_slider: HSlider = %ItemQuantSlider
 @onready var quantity_slider_label: Label = %QuantidadeSliderLabel2
 
-# Left untyped on purpose: the Inventory class is an inner class of the
-# exercise script (or of the solution script), so this window works with both.
 var inventory
 
 func _on_about_to_popup() -> void:
